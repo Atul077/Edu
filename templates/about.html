@@ -1,0 +1,126 @@
+{% extends 'parent.html' %}
+{% load static %}
+
+
+{% block content %}
+<section class="bg-primary py-5">
+    <div class="container text-center">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}" class="text-white" style="font-size: 1.2rem;">Home</a>
+                </li>
+                <li class="breadcrumb-item active text-white" aria-current="page" style="font-size: 1.2rem;">
+                    About Us
+                </li>
+            </ol>
+        </nav>
+    </div>
+</section>
+<!-- About Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5">
+                    <img class="img-fluid rounded mb-5 mb-lg-0" src="{% static 'img/header.jpg' %}" alt="">
+                </div>
+                <div class="col-lg-7">
+                    <p class="section-title pr-5"><span class="pr-2">Learn About Us</span></p>
+                      <!-- <p class="section-title px-5"><span class="px-2">Education Inspiration</span></p> -->
+                    <h1 class="mb-4">Guiding every child to discover their passion, purpose, and endless possibilities.</h1>
+                    <p> <p>
+    Education is more than just books and classrooms — it’s the journey of shaping curious minds, 
+    nurturing creativity, and building character. At our school, we believe that every child has a 
+    spark of greatness waiting to shine. Through love, learning, and guidance, we empower young 
+    learners to dream fearlessly, think independently, and grow into confident individuals ready 
+    to change the world.
+</p>
+</p>
+                    <div class="row pt-2 pb-4">
+                        <div class="col-6 col-md-4">
+                            <img class="img-fluid rounded" src="{% static 'img/yes2.jpg' %}" alt="">
+                        </div>
+                        <div class="col-6 col-md-8">
+                            <ul class="list-inline m-0">
+                                <li class="py-2 border-top border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Certificate after Completion</strong></li>
+                                <li class="py-2 border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Latest lectures with notes</strong></li>
+                                <li class="py-2 border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Lectures by Experts</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="{% url 'about' %}" class="btn btn-primary mt-2 py-2 px-4">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+     <!-- Education Inspiration Start -->
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <p class="section-title px-5"><span class="px-2">Education Inspiration</span></p>
+        <h1 class="mb-4">Inspiring Young Minds to Learn and Grow</h1>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <p class="lead text-muted">
+                    Education is not just about learning facts — it’s about igniting curiosity, creativity, 
+                    and the courage to explore new ideas. At our school, we inspire every child to dream 
+                    big, think deeply, and believe in their potential to make a difference in the world.
+                </p>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-3 p-4 h-100">
+                    <i class="fa fa-lightbulb text-primary mb-3" style="font-size: 2.5rem;"></i>
+                    <h4>Innovative Learning</h4>
+                    <p class="text-muted">
+                        Encouraging students to think creatively and find solutions through hands-on experiences.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4 mt-md-0">
+                <div class="card shadow-sm border-0 rounded-3 p-4 h-100">
+                    <i class="fa fa-book-open text-primary mb-3" style="font-size: 2.5rem;"></i>
+                    <h4>Knowledge for Life</h4>
+                    <p class="text-muted">
+                        We teach not only academics but also values, resilience, and real-world understanding.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4 mt-md-0">
+                <div class="card shadow-sm border-0 rounded-3 p-4 h-100">
+                    <i class="fa fa-users text-primary mb-3" style="font-size: 2.5rem;"></i>
+                    <h4>Community & Collaboration</h4>
+                    <p class="text-muted">
+                        Learning thrives in teamwork — we nurture respect, empathy, and a sense of belonging.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Education Inspiration End -->
+<div class="container-fluid pt-5">
+        <div class="container">
+            <div class="text-center pb-2">
+                <p class="section-title px-5"><span class="px-2">Our Teachers</span></p>
+                <h1 class="mb-4">Meet Our Teachers</h1>
+            </div>
+            <div class="row">
+                {% for teacher in teachers%}
+                <div class="col-md-6 col-lg-3 text-center team mb-5">
+                    <div class="position-relative overflow-hidden mb-4" style="border-radius: 100%;">
+                        <img class="img-fluid w-100" src="{{teacher.teacher_image.url}}" alt="" >
+                    </div>
+                    <h4>{{teacher.Teacher_name}}</h4>
+                    <i>{{teacher.course_id}}</i>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Team End -->
+
+
+
+{%endblock%}

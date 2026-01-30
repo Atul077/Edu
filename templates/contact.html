@@ -1,0 +1,98 @@
+{% extends 'parent.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Breadcrumb Section -->
+<section class="bg-primary py-5">
+    <div class="container text-center">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}" class="text-white" style="font-size: 1.2rem;">Home</a>
+                </li>
+                <li class="breadcrumb-item active text-white" aria-current="page" style="font-size: 1.2rem;">
+                    Contact Us
+                </li>
+            </ol>
+        </nav>
+    </div>
+</section>
+<!-- Breadcrumb End -->
+
+
+<!-- Contact Start -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-title px-5"><span class="px-2">Get In Touch</span></p>
+            <h1 class="mb-4">We’d Love to Hear From You</h1>
+            <p class="text-muted">
+                Have questions, feedback, or just want to say hello? Fill out the form below or reach us 
+                through our contact details — we’ll get back to you as soon as possible.
+            </p>
+        </div>
+
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h4 class="mb-4">Contact Information</h4>
+                <p><i class="fa fa-map-marker-alt text-primary mr-3"></i> Model Town ,Jalandhar, India</p>
+                <p><i class="fa fa-phone-alt text-primary mr-3"></i> +91 6283503253</p>
+                <p><i class="fa fa-envelope text-primary mr-3"></i> EduStation@gmail.com</p>
+                <p><i class="fa fa-clock text-primary mr-3"></i> Mon - Fri: 10:00 AM - 06:00 PM</p>
+
+                <h5 class="mt-4 mb-3">Follow Us</h5>
+                <div class="d-flex">
+                    <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-twitter"></i><i class="bi bi-twitter-x"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i><i class="bi bi-facebook"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-instagram"></i><i class="bi bi-instagram"></i></a>
+                    <a class="btn btn-outline-primary btn-square" href="#"><i class="fab fa-linkedin-in"></i><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+                        {% if messages %}
+                            <div class="alert alert-success mt-3" role="alert">
+                                {% for message in messages %}
+                                    {{ message }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+            <div class="col-lg-6">
+                <div class="contact-form bg-light p-5 shadow rounded">
+                    <form method="post" action="contact">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <input type="text" name="name" class="form-control border-0 p-3" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="email" name="email" class="form-control border-0 p-3" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="text" name="subject" class="form-control border-0 p-3" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group mb-4">
+                            <textarea name="message" rows="5" class="form-control border-0 p-3" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button class="btn btn-primary py-2 px-4" type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact End -->
+
+
+<script>
+    setTimeout(() => {
+        const alertBox = document.querySelector('.alert');
+        if (alertBox) {
+            alertBox.style.transition = 'opacity 0.5s';
+            alertBox.style.opacity = '0';
+            setTimeout(() => alertBox.remove(), 500);
+        }
+    }, 3000); // hides after 3 seconds
+</script>
+
+
+{% endblock %}

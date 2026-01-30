@@ -1,0 +1,104 @@
+{% extends 'parent.html'%}
+{% load static %}
+{% block title %} Courses {%endblock%}
+
+{%block content %}
+<section class="bg-primary py-5">
+    <div class="container text-center">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center bg-transparent mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}" class="text-white" style="font-size: 1.2rem;">Home</a>
+                </li>
+                <li class="breadcrumb-item active text-white" aria-current="page" style="font-size: 1.2rem;">
+                    Services
+                </li>
+            </ol>
+        </nav>
+    </div>
+</section>
+<!-- Class Start -->
+    <div class="container">
+        <div class="text-center pb-2">
+            <p class="section-title px-5 pt-5"><h1 class="px-2 ">Our Services</h1></p>
+        </div>
+
+    <!-- Row starts here -->
+    <div class="row">
+        {% for course in courses %}
+        <div class="col-lg-4 col-md-6 mb-5">
+            <div class="card border-0 bg-light shadow-sm pb-2">
+                <img class="card-img-top mb-2" src="{{ course.course_image.url }}" alt="{{ course.course_name }}">
+                <div class="card-body text-center">
+                    <h4 class="card-title">{{ course.course_name }}</h4>
+                    <p class="card-text">{{ course.course_description|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-transparent py-4 px-5">
+                    <div class="row border-bottom">
+                        <div class="col-6 py-1 text-right border-right"><strong>Duration</strong></div>
+                        <div class="col-6 py-1">{{ course.course_duration }}</div>
+                    </div>
+                    <div class="row border-bottom">
+                        <div class="col-6 py-1 text-right border-right"><strong>Total Seats</strong></div>
+                        <div class="col-6 py-1">{{ course.course_batch_size }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 py-1 text-right border-right"><strong>Course Fee</strong></div>
+                        <div class="col-6 py-1">{{ course.course_fees }}</div>
+                    </div>
+                </div>
+                <a href="{% url 'book_demo'%}" class="btn btn-primary px-4 mx-auto mb-4">Book Demo Now </a>
+            </div>  
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No courses available at the moment.</p>
+        {% endfor %}
+    </div>
+    <!-- Row ends here -->
+</div>
+
+
+
+<div class="container">
+        <div class="text-center pb-2">
+            <p class="section-title px-5 pt-5"><h1 class="px-2 ">Affordable Course</h1></p>
+        </div>
+
+    <!-- Row starts here -->
+    <div class="row">
+        {% for data in sdata %}
+        <div class="col-lg-4 col-md-6 mb-5">
+            <div class="card border-0 bg-light shadow-sm pb-2">
+                <img class="card-img-top mb-2" src="{{ data.course_image.url }}" alt="{{ data.course_name }}">
+                <div class="card-body text-center">
+                    <h4 class="card-title">{{ data.course_name }}</h4>
+                    <p class="card-text">{{ data.course_description|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer bg-transparent py-4 px-5">
+                    <div class="row border-bottom">
+                        <div class="col-6 py-1 text-right border-right"><strong>Duration</strong></div>
+                        <div class="col-6 py-1">{{ data.course_duration }}</div>
+                    </div>
+                    <div class="row border-bottom">
+                        <div class="col-6 py-1 text-right border-right"><strong>Total Seats</strong></div>
+                        <div class="col-6 py-1">{{ data.course_batch_size }}</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 py-1 text-right border-right"><strong>Course Fee</strong></div>
+                        <div class="col-6 py-1">{{ data.course_fees }}</div>
+                    </div>
+                </div>
+                <a href="{% url 'book_demo'%}" class="btn btn-primary px-4 mx-auto mb-4">Book Demo Now</a>
+            </div>  
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No courses available at the moment.</p>
+        {% endfor %}
+    </div>
+    <!-- Row ends here -->
+</div>
+
+
+
+
+{% endblock %}

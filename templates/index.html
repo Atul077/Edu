@@ -1,0 +1,113 @@
+{% extends 'parent.html' %}
+{% load static %}
+{% block content %}
+<!-- Header Start -->
+<div class="container-fluid bg-primary px-0 px-md-5 mb-5">
+  <div class="row align-items-center px-3">
+    <div class="col-lg-6 text-center text-lg-left">
+      <h4 class="text-white mb-4 mt-5 mt-lg-0">E-Learning Center</h4>
+      <h1 class="display-3 font-weight-bold text-white">
+        New Approach to E-Education
+      </h1>
+      <p class="text-white mb-4">Education is the power to change the world</p>
+      <a href="{% url 'about'%}" class="btn btn-secondary mt-1 py-3 px-5">Learn More</a>
+    </div>
+    <div class="col-lg-6 text-center text-lg-right">
+      <img class="img-fluid mt-5 pt-5" src="{% static 'img/header.png' %}" alt="">
+    </div>
+  </div>
+</div>
+<!-- Header End -->
+<!-- About Start -->
+<div class="container-fluid py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5">
+        <img class="img-fluid rounded mb-5 mb-lg-0" src="{% static 'img/header.jpg' %}" alt="">
+      </div>
+      <div class="col-lg-7">
+        <p class="section-title pr-5"><span class="pr-2">Learn About Us</span></p>
+        <h1 class="mb-4">Best Center For E-Learnings</h1>
+        <p>Education is a power to change the world</p>
+        <div class="row pt-2 pb-4">
+          <div class="col-6 col-md-4">
+            <img class="img-fluid rounded" src="{% static 'img/yes2.jpg' %}" alt="">
+          </div>
+          <div class="col-6 col-md-8">
+            <ul class="list-inline m-0">
+              <li class="py-2 border-top border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Certificate after Completion</strong></li>
+              <li class="py-2 border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Latest lectures with notes</strong></li>
+              <li class="py-2 border-bottom"><i class="fa fa-check text-primary mr-3"></i><strong>.Lectures by Experts</strong></li>
+            </ul>
+          </div>
+        </div>
+        <a href="{% url 'about'%}" class="btn btn-primary mt-2 py-2 px-4">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- About End -->
+<!-- Courses Start -->
+<div class="container-fluid pt-5">
+  <div class="container">
+    <div class="text-center pb-2">
+      <p class="section-title px-5"><span class="px-2">Our Services</span></p>
+      <h1 class="mb-4">Most Selling Courses</h1>
+    </div>
+    <div class="row">
+      {% for data in courses %}
+      <div class="col-lg-4 col-md-6 mb-5">
+        <div class="card border-0 bg-light shadow-sm pb-2">
+          <img class="card-img-top mb-2" src="{{ data.course_image.url }}" alt="{{ data.course_name }}">
+          <div class="card-body text-center">
+            <h4 class="card-title">{{ data.course_name }}</h4>
+            <p class="card-text">{{ data.course_description|truncatewords:20 }}</p>
+          </div>
+          <div class="card-footer bg-transparent py-4 px-5">
+            <div class="row border-bottom">
+              <div class="col-6 py-1 text-right border-right"><strong>Duration</strong></div>
+              <div class="col-6 py-1">{{ data.course_duration }}</div>
+            </div>
+            <div class="row border-bottom">
+              <div class="col-6 py-1 text-right border-right"><strong>Total Seats</strong></div>
+              <div class="col-6 py-1">{{ data.course_batch_size }}</div>
+            </div>
+            <div class="row">
+              <div class="col-6 py-1 text-right border-right"><strong>Course Fee</strong></div>
+              <div class="col-6 py-1">{{ data.course_fees }}</div>
+            </div>
+          </div>
+          <a href="{% url 'book_demo'%}" class="btn btn-primary px-4 mx-auto mb-4">Book Demo Class</a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-center text-muted">No courses available at the moment.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Courses End -->
+<!-- Team Start -->
+<div class="container-fluid pt-5">
+  <div class="container">
+    <div class="text-center pb-2">
+      <p class="section-title px-5"><span class="px-2">Our Teachers</span></p>
+      <h1 class="mb-4">Meet Our Teachers</h1>
+    </div>
+    <div class="row">
+      {% for teacher in teachers %}
+      <div class="col-md-6 col-lg-3 text-center team mb-5">
+        <div class="position-relative overflow-hidden mb-4" style="border-radius: 100%">
+          <img class="img-fluid w-100" src="{{ teacher.teacher_image.url }}" alt="">
+          <div class="team-social d-flex align-items-center justify-content-center w-100 h-100 position-absolute">
+          </div>
+        </div>
+        <h4>{{ teacher.Teacher_name }}</h4>
+        <i>{{teacher.course_id}}</i>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Team End -->
+{% endblock %}
